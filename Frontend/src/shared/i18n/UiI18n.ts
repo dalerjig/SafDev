@@ -44,7 +44,12 @@ export enum UiI18nKeys {
   SearchMessages,
   ContactDetails,
   MessagePlaceholder,
-  Send
+  Send,
+  Contacts,
+  LoadingContacts,
+  NoContacts,
+  AddingContact,
+  ContactAdded
 }
 
 const { ru, en } = Language
@@ -217,6 +222,26 @@ const UiI18nRegistry = {
   [UiI18nKeys.Send]: {
     [ru]: 'Отправить',
     [en]: 'Send'
+  },
+  [UiI18nKeys.Contacts]: {
+    [ru]: 'Контакты',
+    [en]: 'Contacts'
+  },
+  [UiI18nKeys.LoadingContacts]: {
+    [ru]: 'Загружаем контакты…',
+    [en]: 'Loading contacts…'
+  },
+  [UiI18nKeys.NoContacts]: {
+    [ru]: 'Пока нет контактов',
+    [en]: 'No contacts yet'
+  },
+  [UiI18nKeys.AddingContact]: {
+    [ru]: 'Добавляем…',
+    [en]: 'Adding…'
+  },
+  [UiI18nKeys.ContactAdded]: {
+    [ru]: 'Контакт добавлен',
+    [en]: 'Contact added'
   }
 } satisfies I18nRegistry<UiI18nKeys>
 

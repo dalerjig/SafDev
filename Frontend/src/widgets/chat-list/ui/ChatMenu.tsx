@@ -12,9 +12,10 @@ import { color, radius, space } from '@/shared/ui/kit/theme'
 
 type ChatMenuProps = {
   onAddContact: () => void
+  onShowContacts: () => void
 }
 
-export const ChatMenu = ({ onAddContact }: ChatMenuProps) => {
+export const ChatMenu = ({ onAddContact, onShowContacts }: ChatMenuProps) => {
   const { t, toggleLanguage } = useUiI18n()
   const [isOpen, setIsOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -61,6 +62,16 @@ export const ChatMenu = ({ onAddContact }: ChatMenuProps) => {
             }}
           >
             {t(UiI18nKeys.AddContact)}
+          </Button>
+          <Button
+            variant="ghost"
+            className={styles.item}
+            onClick={() => {
+              setIsOpen(false)
+              onShowContacts()
+            }}
+          >
+            {t(UiI18nKeys.Contacts)}
           </Button>
           <Button variant="ghost" className={styles.item} onClick={toggleTheme}>
             {mode === 'light' ? t(UiI18nKeys.DarkTheme) : t(UiI18nKeys.LightTheme)}

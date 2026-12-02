@@ -1,3 +1,5 @@
+import { AddContactButton } from '@/features/add-contact/ui/AddContactButton'
+import { ContactsList } from '@/features/view-contacts/ui/ContactsList'
 import { UiI18nKeys } from '@/shared/i18n/UiI18n'
 import { useUiI18n } from '@/shared/i18n/useUiI18n'
 import { useState } from 'react'
@@ -18,22 +20,28 @@ type ChatListProps = {
 
 export const ChatList = ({ users, selectedUserId, onSelectUser }: ChatListProps) => {
   const { t } = useUiI18n()
-  const [isContactSearchOpen, setIsContactSearchOpen] = useState(false)
+  const [view, setView] = useState<'chats' | 'find-contact' | 'contacts'>('chats')
+  const foundUser = useContactSearchStore(state => state.user)
 
   const showContactSearch = () => {
     useContactSearchStore.getState().reset()
-    setIsContactSearchOpen(true)
+    setView('find-contact')
   }
 
   return (
     <div className={styles.root}>
       <div className={styles.search}>
-        <ChatMenu onAddContact={showContactSearch} />
+        <ChatMenu onAddContact={showContactSearch} onShowContacts={() => setView('contacts')} />
         <Input placeholder={t(UiI18nKeys.SearchChats)} />
       </div>
       <div className={styles.list}>
-        {isContactSearchOpen ? (
-          <ContactSearch onClose={() => setIsContactSearchOpen(false)} />
+        {view === 'find-contact' ? (
+          <ContactSearch
+            onClose={() => setView('chats')}
+            actions={foundUser && <AddContactButton publicId={foundUser.public_id} />}
+          />
+        ) : view === 'contacts' ? (
+          <ContactsList onClose={() => setView('chats')} />
         ) : (
           users.map(user => (
             <ChatItem

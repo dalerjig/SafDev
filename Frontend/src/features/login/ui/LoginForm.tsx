@@ -26,7 +26,7 @@ export const LoginForm = () => {
   const canSubmit = isValidPublicId(publicId) && password.length >= 10 && password.length <= 128
 
   const handleLogin = () => {
-    if (canSubmit && !isLoading) void login()
+    if (canSubmit && !isLoading) login()
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

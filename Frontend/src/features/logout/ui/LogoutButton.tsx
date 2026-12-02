@@ -12,7 +12,7 @@ export const LogoutButton = () => {
   )
 
   return (
-    <Button className={styles.root} variant="ghost" disabled={isLoading} onClick={() => void logout()}>
+    <Button className={styles.root} variant="ghost" disabled={isLoading} onClick={() => logout()}>
       {isLoading ? t(UiI18nKeys.LoggingOut) : t(UiI18nKeys.Logout)}
     </Button>
   )

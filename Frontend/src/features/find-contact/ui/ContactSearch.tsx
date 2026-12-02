@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { isValidPublicId } from '@/shared/utils/isValidPublicId'
 import { UiI18nKeys } from '@/shared/i18n/UiI18n'
 import { useUiI18n } from '@/shared/i18n/useUiI18n'
@@ -12,9 +13,10 @@ import { useContactSearchStore } from '../model/useContactSearchStore'
 
 type ContactSearchProps = {
   onClose: () => void
+  actions?: ReactNode
 }
 
-export const ContactSearch = ({ onClose }: ContactSearchProps) => {
+export const ContactSearch = ({ onClose, actions }: ContactSearchProps) => {
   const { t, tError } = useUiI18n()
   const { publicId, user, isLoading, error, setPublicId, search, reset } = useContactSearchStore(
     useShallow(state => ({
@@ -50,15 +52,16 @@ export const ContactSearch = ({ onClose }: ContactSearchProps) => {
         onKeyDown={event => {
           if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
             event.preventDefault()
-            void search()
+            search()
           }
         }}
       />
-      <Button disabled={isLoading || !isValidPublicId(publicId)} onClick={() => void search()}>
+      <Button disabled={isLoading || !isValidPublicId(publicId)} onClick={() => search()}>
         {isLoading ? t(UiI18nKeys.Searching) : t(UiI18nKeys.Find)}
       </Button>
       {error !== null && <div className={styles.error}>{tError(error)}</div>}
       {user && <ListItem title={user.display_name} description={`ID ${user.public_id}`} icon={<Icon name="user" />} />}
+      {user && actions}
     </div>
   )
 }

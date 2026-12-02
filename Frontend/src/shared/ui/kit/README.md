@@ -21,7 +21,7 @@ Add variants and components only when the application needs them.
 
 App passes the selected theme and language to UiProvider and translated notification labels to ToastProvider.
 Application translation dictionaries, enum keys and reactive hooks live in shared/i18n outside the kit.
-ChatMenu switches theme/language and opens user lookup by public ID. The chat list still uses mock data.
+ChatMenu switches theme/language, opens user lookup by public ID and displays the API-backed contact list. The application composes contact search with an add-contact action; contact views reuse Button, Input, Icon, ListItem and Toast. The chat list still uses mock data.
 Conversation uses Header, Flow, Icon, Button and Textarea. Local message handling remains outside the kit.
 
 ## Future package

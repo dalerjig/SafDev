@@ -1,3 +1,4 @@
+import { useContactsStore } from '@/entities/contact/model/useContactsStore'
 import { ErrorI18nKeys, errorI18n } from '@/shared/i18n/ErrorI18n'
 import { create } from 'zustand'
 import useSessionStore from '@/entities/session/model/useSessionStore'
@@ -20,6 +21,7 @@ const useLogoutStore = create<LogoutState>()((set, get) => ({
 
     try {
       await logoutUser()
+      useContactsStore.getState().reset()
       useSessionStore.getState().clearSession()
     } catch {
       const errorKey = ErrorI18nKeys.LogoutFailed

@@ -8,6 +8,8 @@
 - Start with PROJECT_STATUS.md when available and git status. Read related files only. Exclude node_modules, .venv, dist, coverage, build artifacts and large logs from reads/searches unless specifically needed.
 - Never expose or commit secrets, tokens or message contents. Do not claim checks that were not run.
 - Do not create index.ts files solely for re-exports. Use direct imports and respect FSD boundaries.
+- Keep small API request/response types in the corresponding service module and export them there. Do not create a separate type file solely for a small service-owned type.
+- Avoid unnecessary unary void before asynchronous frontend calls. Preserve void and Promise<void> in function type declarations where appropriate; effect callbacks must not return a Promise.
 - Declare React components and functions with const and arrow functions. Export components as export const ComponentName with named imports. Put styles below components; keep LoginPage and RegisterPage style properties multiline.
 - Write Git branch names, commit messages, PR titles and descriptions in English. Commit format: `(frontend): description` or `(backend): description`; do not add feat/chore/fix prefixes without a request.
 - Use direct SQLAlchemy column references such as ForeignKey(User.id), avoiding circular imports. Keep Alembic references in migration format without importing current ORM models.

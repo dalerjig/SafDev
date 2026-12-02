@@ -27,7 +27,7 @@ export const App = () => {
   )
 
   useEffect(() => {
-    void restoreSession()
+    restoreSession()
   }, [restoreSession])
 
   const renderScreen = () => {
@@ -40,7 +40,7 @@ export const App = () => {
         <ScreenCard>
           <Flow mode="vertical" gap={16}>
             <div>{error !== null && tError(error)}</div>
-            <Button onClick={() => void restoreSession()}>{t(UiI18nKeys.Retry)}</Button>
+            <Button onClick={() => restoreSession()}>{t(UiI18nKeys.Retry)}</Button>
           </Flow>
         </ScreenCard>
       )

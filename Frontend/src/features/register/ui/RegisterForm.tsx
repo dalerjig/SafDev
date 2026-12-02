@@ -26,7 +26,7 @@ export const RegisterForm = () => {
   const canSubmit = displayName.trim().length > 0 && password.length >= 10 && password.length <= 128
 
   const handleRegister = () => {
-    if (canSubmit && !isLoading) void register()
+    if (canSubmit && !isLoading) register()
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

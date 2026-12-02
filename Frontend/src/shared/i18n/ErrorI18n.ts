@@ -17,7 +17,12 @@ export enum ErrorI18nKeys {
   LogoutFailed,
   RegistrationFailed,
   RegistrationValidation,
-  TooManyRequests
+  TooManyRequests,
+  ContactsLoadFailed,
+  ContactAddFailed,
+  SelfContact,
+  ContactAlreadyExists,
+  InvalidPublicId
 }
 
 const { ru, en } = Language
@@ -82,6 +87,26 @@ const ErrorI18nRegistry = {
   [ErrorI18nKeys.TooManyRequests]: {
     [ru]: 'Слишком много запросов. Попробуйте позже.',
     [en]: 'Too many requests. Please try again later.'
+  },
+  [ErrorI18nKeys.ContactsLoadFailed]: {
+    [ru]: 'Не удалось загрузить контакты. Попробуйте ещё раз.',
+    [en]: 'Unable to load contacts. Please try again.'
+  },
+  [ErrorI18nKeys.ContactAddFailed]: {
+    [ru]: 'Не удалось добавить контакт. Попробуйте ещё раз.',
+    [en]: 'Unable to add the contact. Please try again.'
+  },
+  [ErrorI18nKeys.SelfContact]: {
+    [ru]: 'Нельзя добавить самого себя в контакты.',
+    [en]: 'You cannot add yourself to contacts.'
+  },
+  [ErrorI18nKeys.ContactAlreadyExists]: {
+    [ru]: 'Пользователь уже в контактах.',
+    [en]: 'This user is already in your contacts.'
+  },
+  [ErrorI18nKeys.InvalidPublicId]: {
+    [ru]: 'Введите шестизначный публичный ID.',
+    [en]: 'Enter a six-digit public ID.'
   }
 } satisfies I18nRegistry<ErrorI18nKeys>
 
