@@ -1,3 +1,6 @@
+import { isValidPublicId } from '@/shared/utils/isValidPublicId'
+import { UiI18nKeys } from '@/shared/i18n/UiI18n'
+import { useUiI18n } from '@/shared/i18n/useUiI18n'
 import type { KeyboardEvent } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { style } from 'typestyle'
@@ -8,6 +11,7 @@ import { color, space } from '@/shared/ui/kit/theme'
 import useLoginStore from '../model/useLoginStore'
 
 export const LoginForm = () => {
+  const { t, tError } = useUiI18n()
   const { publicId, password, isLoading, error, setPublicId, setPassword, login } = useLoginStore(
     useShallow(state => ({
       publicId: state.publicId,
@@ -19,7 +23,7 @@ export const LoginForm = () => {
       login: state.login
     }))
   )
-  const canSubmit = /^[1-9]\d{5}$/.test(publicId) && password.length >= 10 && password.length <= 128
+  const canSubmit = isValidPublicId(publicId) && password.length >= 10 && password.length <= 128
 
   const handleLogin = () => {
     if (canSubmit && !isLoading) void login()
@@ -35,10 +39,10 @@ export const LoginForm = () => {
   return (
     <Flow mode="vertical" gap={space.xl}>
       <Flow mode="vertical" gap={space.sm}>
-        <div className={styles.caption}>Публичный ID</div>
+        <div className={styles.caption}>{t(UiI18nKeys.PublicId)}</div>
         <Input
           name="public_id"
-          placeholder="Например, 123456"
+          placeholder={t(UiI18nKeys.PublicIdExample)}
           inputMode="numeric"
           autoComplete="username"
           maxLength={6}
@@ -49,11 +53,11 @@ export const LoginForm = () => {
         />
       </Flow>
       <Flow mode="vertical" gap={space.sm}>
-        <div className={styles.caption}>Пароль</div>
+        <div className={styles.caption}>{t(UiI18nKeys.Password)}</div>
         <Input
           name="password"
           type="password"
-          placeholder="Введите пароль"
+          placeholder={t(UiI18nKeys.EnterPassword)}
           autoComplete="current-password"
           maxLength={128}
           value={password}
@@ -62,9 +66,9 @@ export const LoginForm = () => {
           onKeyDown={handleKeyDown}
         />
       </Flow>
-      {error && <div className={styles.error}>{error}</div>}
+      {error !== null && <div className={styles.error}>{tError(error)}</div>}
       <Button className={styles.submit} disabled={!canSubmit || isLoading} onClick={handleLogin}>
-        {isLoading ? 'Входим...' : 'Войти'}
+        {isLoading ? t(UiI18nKeys.LoggingIn) : t(UiI18nKeys.Login)}
       </Button>
     </Flow>
   )

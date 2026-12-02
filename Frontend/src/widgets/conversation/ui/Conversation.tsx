@@ -1,3 +1,5 @@
+import { UiI18nKeys } from '@/shared/i18n/UiI18n'
+import { useUiI18n } from '@/shared/i18n/useUiI18n'
 import { useEffect, useRef, useState } from 'react'
 import type { ChatContact, ChatMessage } from '@/entities/chat/model/types'
 import { Button } from '@/shared/ui/kit/Button'
@@ -15,6 +17,7 @@ type ConversationProps = {
 }
 
 export const Conversation = ({ user, messages, onSend }: ConversationProps) => {
+  const { t } = useUiI18n()
   const [draft, setDraft] = useState('')
   const historyRef = useRef<HTMLDivElement>(null)
 
@@ -40,13 +43,13 @@ export const Conversation = ({ user, messages, onSend }: ConversationProps) => {
         center={
           <Flow mode="vertical" gap={0}>
             <div className={styles.name}>{user.name}</div>
-            <div className={styles.contactInfo}>Контакт · ID {user.id}</div>
+            <div className={styles.contactInfo}>{t(UiI18nKeys.ContactInfo)} {user.id}</div>
           </Flow>
         }
         right={
           <Flow mode="horizontal" gap={4} align="center" fullWidth={false}>
-            <Button type="button" variant="ghost" square icon={<Icon name="search" />} tooltip="Поиск по переписке" />
-            <Button type="button" variant="ghost" square icon={<Icon name="more" />} tooltip="Информация о контакте" />
+            <Button type="button" variant="ghost" square icon={<Icon name="search" />} tooltip={t(UiI18nKeys.SearchMessages)} />
+            <Button type="button" variant="ghost" square icon={<Icon name="more" />} tooltip={t(UiI18nKeys.ContactDetails)} />
           </Flow>
         }
       />
@@ -65,7 +68,7 @@ export const Conversation = ({ user, messages, onSend }: ConversationProps) => {
 
       <div className={styles.composer}>
         <Textarea
-          placeholder="Написать сообщение"
+          placeholder={t(UiI18nKeys.MessagePlaceholder)}
           rows={1}
           value={draft}
           onChange={event => setDraft(event.target.value)}
@@ -77,7 +80,7 @@ export const Conversation = ({ user, messages, onSend }: ConversationProps) => {
           }}
         />
         <Button className={styles.sendButton} type="button" onClick={handleSend} disabled={!draft.trim()}>
-          Отправить
+          {t(UiI18nKeys.Send)}
         </Button>
       </div>
     </div>

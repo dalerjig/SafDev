@@ -1,36 +1,36 @@
-# Локальный UI-кит SafDev
+# SafDev local UI kit
 
-Компоненты зависят только от React, TypeStyle и файлов этой папки.
-Импорты прямые, без index.ts. Разметка экранов и данные чата остаются за пределами кита.
+Components depend only on React, TypeStyle and files within this directory.
+Use direct imports without index.ts. Application layouts and chat data stay outside the kit.
 
-## С чего читать
+## Reading order
 
-1. theme.ts: тёмная и светлая палитры, CSS-переменные color, отступы space и скругления radius.
-2. UiProvider.tsx: задаёт переменные темы и шрифт дочерним компонентам. mode выбирает dark или light; theme принимает частичные переопределения цветов поверх выбранной темы; locale задаёт lang контейнера. Переводов и переключателей пока нет.
-3. Flow.tsx и Header.tsx: общая компоновка. Размер окна и колонки чата задаёт ChatLayout, а не провайдер.
-4. Input.tsx, Textarea.tsx и Button.tsx: обычные HTML-контролы, оформленные через TypeStyle. Нативные props передаются внутрь.
-5. ListItem.tsx: строка с icon, title, description, label, selected и необязательным onSelect. О сущностях чата ничего не знает.
-6. Icon.tsx: три текущие иконки user/search/more через CSS. Tooltip.tsx: подсказка для кнопки при наведении и фокусе.
+1. theme.ts: light/dark palettes, CSS color variables, spacing and radii.
+2. UiProvider.tsx: applies theme variables and typography. mode selects the palette, theme overrides colors, and locale sets the container language. Application Zustand stores control the selected theme/language outside the kit.
+3. Flow.tsx and Header.tsx: layout primitives. ChatLayout controls viewport size and chat columns.
+4. Input.tsx, Textarea.tsx and Button.tsx: styled native controls forwarding native props.
+5. ListItem.tsx: a generic row with icon, title, description, label, selected and optional onSelect props.
+6. Icon.tsx: CSS user/search/more/menu icons. Tooltip.tsx displays hover/focus hints.
+7. ToastProvider.tsx and Toast.tsx: notifications. Pass translated error/success/close labels from the application. Messages may be strings or functions evaluated when rendered, allowing an open notification to follow the current language.
 
-Компонент объявляется и экспортируется через export const Имя; стили располагаются ниже. Импорт компонента — с фигурными скобками.
-Inline style используется только для значений CSS-переменных темы, gap и размера иконки.
-Новые варианты и компоненты добавляются по реальной потребности.
+Declare/export components with export const ComponentName; use named imports and place styles below components.
+Inline styles are reserved for dynamic CSS variables such as theme colors, gap and icon size.
+Add variants and components only when the application needs them.
 
-## Использование
+## Application integration
 
-App подключает UiProvider с mode="dark". Для светлой темы достаточно заменить значение на mode="light". Переключатель в интерфейсе пока не добавлен.
+App passes the selected theme and language to UiProvider and translated notification labels to ToastProvider.
+Application translation dictionaries, enum keys and reactive hooks live in shared/i18n outside the kit.
+ChatMenu switches theme/language and opens user lookup by public ID. The chat list still uses mock data.
+Conversation uses Header, Flow, Icon, Button and Textarea. Local message handling remains outside the kit.
 
-ChatItem использует ListItem; ChatList — Input;
-Conversation — Header, Flow, Icon, Button и Textarea.
-Кнопки поиска и информации, а также поле поиска остаются без логики. Выбор диалога и локальная отправка реализованы в ChatPage и виджетах, за пределами кита. Моки сохранены.
+## Future package
 
-## Будущий отдельный пакет
+Move this directory into a package, declare React as a peer dependency and configure build/exports.
+The kit does not import application aliases, assets, stores or translation dictionaries.
+Package build and publication are not configured yet.
 
-Вынести содержимое папки, подключить React как peer dependency, настроить сборку и экспорты.
-Текущие файлы не используют алиас @/, ассеты приложения или зависимости от его страниц.
-Сборка пакета и публикация сейчас не настроены.
+## Verification
 
-## Проверка
-
-Приложение, тесты, lint, сборку и форматирование агент не запускал.
-Пользователь проверяет внешний вид, скролл, ввод текста, фокус и подсказки сам.
+The agent has not run the application, tests, lint, build or formatter for these changes.
+The user checks appearance, scrolling, text input, theme/language switching and tooltips.

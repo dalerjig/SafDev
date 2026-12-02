@@ -1,3 +1,4 @@
+import { ErrorI18nKeys } from '@/shared/i18n/ErrorI18n'
 import { isAxiosError } from 'axios'
 import { create } from 'zustand'
 import { getSessionUser } from '../services/session'
@@ -6,7 +7,7 @@ import type { SessionUser } from './types'
 type SessionState = {
   user: SessionUser | null
   status: 'idle' | 'checking' | 'authenticated' | 'anonymous' | 'error'
-  error: string | null
+  error: ErrorI18nKeys | null
   restoreSession: () => Promise<void>
   setUser: (user: SessionUser) => void
   clearSession: () => void
@@ -33,7 +34,7 @@ const useSessionStore = create<SessionState>()((set, get) => ({
       set({
         user: null,
         status: 'error',
-        error: 'Не удалось проверить вход. Проверьте подключение и попробуйте снова.'
+        error: ErrorI18nKeys.SessionRestoreFailed
       })
     }
   },

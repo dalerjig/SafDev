@@ -2,15 +2,17 @@ import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { style } from 'typestyle'
 import { Toast } from './Toast'
+import type { ToastLabels } from './Toast'
 import { space } from './theme'
 import { subscribeToasts } from './toast'
 import type { ToastMessage } from './toast'
 
 type ToastProviderProps = {
   children: ReactNode
+  labels?: ToastLabels
 }
 
-export const ToastProvider = ({ children }: ToastProviderProps) => {
+export const ToastProvider = ({ children, labels }: ToastProviderProps) => {
   const [notifications, setNotifications] = useState<ToastMessage[]>([])
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export const ToastProvider = ({ children }: ToastProviderProps) => {
       {children}
       <div className={styles.notifications}>
         {notifications.map(notification => (
-          <Toast key={notification.id} {...notification} onClose={dismiss} />
+          <Toast key={notification.id} {...notification} labels={labels} onClose={dismiss} />
         ))}
       </div>
     </>
