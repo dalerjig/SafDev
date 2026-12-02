@@ -4,11 +4,18 @@ import { Button } from './Button'
 import { color, radius, space } from './theme'
 import type { ToastMessage } from './toast'
 
-type ToastProps = ToastMessage & {
-  onClose: (id: string) => void
+export type ToastLabels = {
+  error: string
+  success: string
+  close: string
 }
 
-export const Toast = ({ id, message, variant, onClose }: ToastProps) => {
+type ToastProps = ToastMessage & {
+  onClose: (id: string) => void
+  labels?: ToastLabels
+}
+
+export const Toast = ({ id, message, variant, onClose, labels = { error: 'Error', success: 'Done', close: 'Close' } }: ToastProps) => {
   useEffect(() => {
     const timer = window.setTimeout(() => onClose(id), 6000)
     return () => window.clearTimeout(timer)
@@ -17,11 +24,11 @@ export const Toast = ({ id, message, variant, onClose }: ToastProps) => {
   return (
     <div className={classes(styles.root, styles[variant])}>
       <div className={styles.content}>
-        <div className={classes(styles.title, styles[variant])}>{variant === 'error' ? 'Ошибка' : 'Готово'}</div>
-        <div className={styles.message}>{message}</div>
+        <div className={classes(styles.title, styles[variant])}>{labels[variant]}</div>
+        <div className={styles.message}>{typeof message === 'function' ? message() : message}</div>
       </div>
       <Button variant="ghost" onClick={() => onClose(id)}>
-        Закрыть
+        {labels.close}
       </Button>
     </div>
   )

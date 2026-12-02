@@ -1,3 +1,5 @@
+import { isValidPublicId } from '@/shared/utils/isValidPublicId'
+import { ErrorI18nKeys, errorI18n } from '@/shared/i18n/ErrorI18n'
 import { isAxiosError } from 'axios'
 import { create } from 'zustand'
 import useSessionStore from '@/entities/session/model/useSessionStore'
@@ -8,7 +10,7 @@ type LoginState = {
   publicId: string
   password: string
   isLoading: boolean
-  error: string | null
+  error: ErrorI18nKeys | null
   setPublicId: (value: string) => void
   setPassword: (value: string) => void
   login: () => Promise<void>
@@ -24,7 +26,7 @@ const useLoginStore = create<LoginState>()((set, get) => ({
   setPassword: value => set({ password: value, error: null }),
   login: async () => {
     const { publicId, password, isLoading } = get()
-    if (isLoading || !/^[1-9]\d{5}$/.test(publicId) || password.length < 10 || password.length > 128) return
+    if (isLoading || !isValidPublicId(publicId) || password.length < 10 || password.length > 128) return
 
     set({ isLoading: true, error: null })
 
@@ -33,9 +35,9 @@ const useLoginStore = create<LoginState>()((set, get) => ({
       set({ password: '' })
       useSessionStore.getState().setUser(user)
     } catch (error) {
-      const message = getLoginError(error)
-      set({ error: message })
-      toast.error(message)
+      const errorKey = getLoginError(error)
+      set({ error: errorKey })
+      toast.error(() => errorI18n(errorKey))
     } finally {
       set({ isLoading: false })
     }
@@ -45,16 +47,16 @@ const useLoginStore = create<LoginState>()((set, get) => ({
 
 export default useLoginStore
 
-const getLoginError = (error: unknown): string => {
+const getLoginError = (error: unknown): ErrorI18nKeys => {
   if (isAxiosError(error)) {
     if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
-      return 'Сервер не ответил вовремя. Попробуйте позже.'
+      return ErrorI18nKeys.ServerTimeout
     }
-    if (!error.response) return 'Не удалось связаться с сервером. Проверьте подключение.'
-    if (error.response.status === 401) return 'Неверный ID или пароль.'
-    if (error.response.status === 422) return 'Проверьте шестизначный ID и пароль от 10 до 128 символов.'
-    if (error.response.status === 429) return 'Слишком много попыток. Попробуйте позже.'
+    if (!error.response) return ErrorI18nKeys.ConnectionFailed
+    if (error.response.status === 401) return ErrorI18nKeys.InvalidCredentials
+    if (error.response.status === 422) return ErrorI18nKeys.LoginValidation
+    if (error.response.status === 429) return ErrorI18nKeys.TooManyAttempts
   }
 
-  return 'Не удалось войти. Попробуйте позже.'
+  return ErrorI18nKeys.LoginFailed
 }

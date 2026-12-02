@@ -1,6 +1,6 @@
 export type ToastMessage = {
   id: string
-  message: string
+  message: string | (() => string)
   variant: 'error' | 'success'
 }
 
@@ -8,7 +8,7 @@ type ToastListener = (notification: ToastMessage) => void
 
 const listeners = new Set<ToastListener>()
 
-const showToast = (message: string, variant: ToastMessage['variant']) => {
+const showToast = (message: ToastMessage['message'], variant: ToastMessage['variant']) => {
   const notification: ToastMessage = {
     id: `toast-${Date.now()}-${Math.random().toString(16).slice(2)}`,
     message,
@@ -26,6 +26,6 @@ export const subscribeToasts = (listener: ToastListener) => {
 }
 
 export const toast = {
-  error: (message: string) => showToast(message, 'error'),
-  success: (message: string) => showToast(message, 'success')
+  error: (message: ToastMessage['message']) => showToast(message, 'error'),
+  success: (message: ToastMessage['message']) => showToast(message, 'success')
 }

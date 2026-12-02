@@ -1,3 +1,5 @@
+import { UiI18nKeys } from '@/shared/i18n/UiI18n'
+import { useUiI18n } from '@/shared/i18n/useUiI18n'
 import { useNavigate } from 'react-router'
 import { style } from 'typestyle'
 import { LoginForm } from '@/features/login/ui/LoginForm'
@@ -9,6 +11,7 @@ import { ScreenCard } from '@/shared/ui/kit/ScreenCard'
 import { color, space } from '@/shared/ui/kit/theme'
 
 export const LoginPage = () => {
+  const { t } = useUiI18n()
   const navigate = useNavigate()
   const isLoading = useLoginStore(state => state.isLoading)
 
@@ -23,12 +26,12 @@ export const LoginPage = () => {
       <Flow mode="vertical" gap={space.xl}>
         <div className={styles.brand}>SafDev</div>
         <Flow mode="vertical" gap={space.sm}>
-          <div className={styles.title}>С возвращением</div>
-          <div className={styles.description}>Войдите по публичному ID и паролю.</div>
+          <div className={styles.title}>{t(UiI18nKeys.WelcomeBack)}</div>
+          <div className={styles.description}>{t(UiI18nKeys.LoginDescription)}</div>
         </Flow>
         <LoginForm />
         <Button variant="ghost" disabled={isLoading} onClick={showRegister}>
-          Создать аккаунт
+          {t(UiI18nKeys.CreateAccount)}
         </Button>
       </Flow>
     </ScreenCard>

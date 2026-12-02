@@ -1,3 +1,4 @@
+import { ErrorI18nKeys, errorI18n } from '@/shared/i18n/ErrorI18n'
 import { isAxiosError } from 'axios'
 import { create } from 'zustand'
 import { toast } from '@/shared/ui/kit/toast'
@@ -8,7 +9,7 @@ type RegisterState = {
   displayName: string
   password: string
   isLoading: boolean
-  error: string | null
+  error: ErrorI18nKeys | null
   user: RegisterResponse | null
   setDisplayName: (value: string) => void
   setPassword: (value: string) => void
@@ -39,9 +40,9 @@ const useRegisterStore = create<RegisterState>()((set, get) => ({
       set({ user, password: '' })
       return user
     } catch (error) {
-      const message = getRegisterError(error)
-      set({ error: message })
-      toast.error(message)
+      const errorKey = getRegisterError(error)
+      set({ error: errorKey })
+      toast.error(() => errorI18n(errorKey))
       return null
     } finally {
       set({ isLoading: false })
@@ -53,16 +54,16 @@ const useRegisterStore = create<RegisterState>()((set, get) => ({
 
 export default useRegisterStore
 
-const getRegisterError = (error: unknown): string => {
-  if (!isAxiosError(error)) return 'Не удалось завершить регистрацию. Попробуйте позже.'
+const getRegisterError = (error: unknown): ErrorI18nKeys => {
+  if (!isAxiosError(error)) return ErrorI18nKeys.RegistrationFailed
   if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
-    return 'Сервер не ответил вовремя. Попробуйте позже.'
+    return ErrorI18nKeys.ServerTimeout
   }
-  if (!error.response) return 'Не удалось связаться с сервером. Проверьте подключение.'
+  if (!error.response) return ErrorI18nKeys.ConnectionFailed
   if (error.response.status === 422) {
-    return 'Проверьте псевдоним и пароль: имя от 1 до 64 символов, пароль от 10 до 128.'
+    return ErrorI18nKeys.RegistrationValidation
   }
-  if (error.response.status === 429) return 'Слишком много запросов. Попробуйте позже.'
+  if (error.response.status === 429) return ErrorI18nKeys.TooManyRequests
 
-  return 'Не удалось завершить регистрацию. Попробуйте позже.'
+  return ErrorI18nKeys.RegistrationFailed
 }

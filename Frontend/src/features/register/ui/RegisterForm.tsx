@@ -1,3 +1,5 @@
+import { UiI18nKeys } from '@/shared/i18n/UiI18n'
+import { useUiI18n } from '@/shared/i18n/useUiI18n'
 import type { KeyboardEvent } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { style } from 'typestyle'
@@ -8,6 +10,7 @@ import { color, radius, space } from '@/shared/ui/kit/theme'
 import useRegisterStore from '../model/useRegisterStore'
 
 export const RegisterForm = () => {
+  const { t, tError } = useUiI18n()
   const { displayName, password, isLoading, error, user, setDisplayName, setPassword, register } = useRegisterStore(
     useShallow(state => ({
       displayName: state.displayName,
@@ -23,7 +26,7 @@ export const RegisterForm = () => {
   const canSubmit = displayName.trim().length > 0 && password.length >= 10 && password.length <= 128
 
   const handleRegister = () => {
-    if (canSubmit && !isLoading) void register()
+    if (canSubmit && !isLoading) register()
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -36,10 +39,10 @@ export const RegisterForm = () => {
   return (
     <Flow mode="vertical" gap={space.xl}>
       <Flow mode="vertical" gap={space.sm}>
-        <div className={styles.caption}>Псевдоним</div>
+        <div className={styles.caption}>{t(UiI18nKeys.DisplayName)}</div>
         <Input
           name="display_name"
-          placeholder="Как к вам обращаться"
+          placeholder={t(UiI18nKeys.DisplayNamePlaceholder)}
           autoComplete="nickname"
           minLength={1}
           maxLength={64}
@@ -50,11 +53,11 @@ export const RegisterForm = () => {
         />
       </Flow>
       <Flow mode="vertical" gap={space.sm}>
-        <div className={styles.caption}>Пароль</div>
+        <div className={styles.caption}>{t(UiI18nKeys.Password)}</div>
         <Input
           name="password"
           type="password"
-          placeholder="Придумайте пароль"
+          placeholder={t(UiI18nKeys.CreatePassword)}
           autoComplete="new-password"
           minLength={10}
           maxLength={128}
@@ -63,12 +66,12 @@ export const RegisterForm = () => {
           onChange={event => setPassword(event.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <div className={styles.hint}>От 10 до 128 символов</div>
+        <div className={styles.hint}>{t(UiI18nKeys.PasswordLengthHint)}</div>
       </Flow>
-      {error && <div className={styles.error}>{error}</div>}
-      {user && <div className={styles.result}>Аккаунт создан. Ваш ID: {user.public_id}</div>}
+      {error !== null && <div className={styles.error}>{tError(error)}</div>}
+      {user && <div className={styles.result}>{t(UiI18nKeys.AccountCreated)} {user.public_id}</div>}
       <Button className={styles.submit} disabled={!canSubmit || isLoading} onClick={handleRegister}>
-        {isLoading ? 'Регистрируем...' : 'Зарегистрироваться'}
+        {isLoading ? t(UiI18nKeys.Registering) : t(UiI18nKeys.Register)}
       </Button>
     </Flow>
   )

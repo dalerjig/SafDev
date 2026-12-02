@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { classes, style } from 'typestyle'
 
 type IconProps = {
-  name: 'user' | 'search' | 'more'
+  name: 'user' | 'search' | 'more' | 'menu'
   size?: number
 }
 
@@ -18,6 +18,21 @@ const styles = {
     width: '1em',
     height: '1em',
     fontSize: 'var(--saf-ui-icon-size, 20px)'
+  }),
+  menu: style({
+    $nest: {
+      '&::before': {
+        content: '""',
+        position: 'absolute',
+        top: '0.45em',
+        left: '0.1em',
+        width: '0.8em',
+        height: '0.1em',
+        borderRadius: '1em',
+        background: 'currentColor',
+        boxShadow: '0 -0.28em 0 currentColor, 0 0.28em 0 currentColor'
+      }
+    }
   }),
   search: style({
     $nest: {

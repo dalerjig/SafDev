@@ -1,3 +1,5 @@
+import { UiI18nKeys } from '@/shared/i18n/UiI18n'
+import { useUiI18n } from '@/shared/i18n/useUiI18n'
 import { useNavigate } from 'react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { style } from 'typestyle'
@@ -10,6 +12,7 @@ import { ScreenCard } from '@/shared/ui/kit/ScreenCard'
 import { color, space } from '@/shared/ui/kit/theme'
 
 export const RegisterPage = () => {
+  const { t } = useUiI18n()
   const navigate = useNavigate()
   const { user, isLoading } = useRegisterStore(
     useShallow(state => ({ user: state.user, isLoading: state.isLoading }))
@@ -28,13 +31,13 @@ export const RegisterPage = () => {
       <Flow mode="vertical" gap={space.xl}>
         <div className={styles.brand}>SafDev</div>
         <Flow mode="vertical" gap={space.sm}>
-          <div className={styles.title}>Создать аккаунт</div>
-          <div className={styles.description}>Общайтесь с близкими и оставайтесь на связи.</div>
+          <div className={styles.title}>{t(UiI18nKeys.CreateAccount)}</div>
+          <div className={styles.description}>{t(UiI18nKeys.RegistrationDescription)}</div>
         </Flow>
         <RegisterForm />
-        <div className={styles.note}>Ваш публичный ID будет создан автоматически после регистрации.</div>
+        <div className={styles.note}>{t(UiI18nKeys.PublicIdCreated)}</div>
         <Button variant="ghost" disabled={isLoading} onClick={showLogin}>
-          {user ? 'Перейти ко входу' : 'Уже есть аккаунт? Войти'}
+          {user ? t(UiI18nKeys.GoToLogin) : t(UiI18nKeys.AlreadyHaveAccount)}
         </Button>
       </Flow>
     </ScreenCard>
